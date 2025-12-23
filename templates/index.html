@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="hero-section">
+    <div class="container hero-container">
+        <div class="hero-content">
+            <h1>Turn links into <span class="highlight">Gateways</span>.</h1>
+            <p class="hero-subtext">Create  QR codes for your business, events, or personal use instantly.
+                No sign-up required.</p>
+
+            <div class="generator-card">
+                <form method="POST" action="/">
+                    <div class="input-wrapper">
+                        <i class="fa-solid fa-link input-icon"></i>
+                        <input type="text" name="url" placeholder="https://your-website.com" required
+                            autocomplete="off">
+                    </div>
+                    <button type="submit" class="cta-button">
+                        Generate QR Code <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <div class="hero-image">
+            {% if qr_code %}
+            <div class="qr-result-card animate-pop">
+                <div class="qr-preview">
+                    <img src="data:image/png;base64,{{ qr_code }}" alt="Generated QR Code">
+                </div>
+                <div class="qr-actions">
+                    <a href="data:image/png;base64,{{ qr_code }}" download="nexus-qr.png" class="download-btn">
+                        <i class="fa-solid fa-download"></i> Download PNG
+                    </a>
+                </div>
+            </div>
+            {% else %}
+            <div class="placeholder-graphic">
+                
+                <div class="abstract-shape">
+                    <i class="fa-solid fa-qrcode"></i>
+                </div>
+                <p>Your QR Code will appear here</p>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</section>
+{% endblock %}
